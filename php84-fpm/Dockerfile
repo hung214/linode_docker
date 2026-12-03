@@ -30,13 +30,16 @@ RUN composer --version
 # 安装并启用Redis扩展
 RUN pecl install redis && docker-php-ext-enable redis
 
-# 安装并启用Xdebug扩展
+# 安装并启用Xdebug扩展（PHP 8.4 需 Xdebug 3.4+，pecl 会自动安装兼容版本）
 RUN pecl install xdebug && docker-php-ext-enable xdebug
 
-# 配置Xdebug
+# 配置Xdebug（Xdebug 3.x 语法，不使用 xdebug 2 的 remote_* 设置）
+# client_port 用 9005：主机 9000/9003/9004 已被各 FPM 埠绑定，9003 也是 php81 xdebug 预设，必须避开
 RUN echo "xdebug.mode=debug" >> /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini \
     && echo "xdebug.start_with_request=yes" >> /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini \
-    && echo "xdebug.client_host=host.docker.internal" >> /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
+    && echo "xdebug.client_host=host.docker.internal" >> /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini \
+    && echo "xdebug.client_port=9005" >> /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini \
+    && echo "xdebug.discover_client_host=0" >> /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
 
 # 更新www-data用户UID
 RUN usermod -u 1000 www-data
