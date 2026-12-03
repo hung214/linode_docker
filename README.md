@@ -1,5 +1,7 @@
-# Ubuntu24.04 內 docker建立nginx+php7.1+php8.1+mysql8+redis
+# Ubuntu24.04 內 docker建立nginx+php7.1+php8.1+php8.4+mysql8+redis
 主要是為了方便自己快速架設本地網站開發用的，支援mac、Ubuntu linux環境
+
+目前版本：nginx 1.31.10、PHP 7.1、PHP 8.1、PHP 8.4、MySQL 8.4.13、Redis 7.2
 
 ## 建立docker專案
 1. 先把 .env-example 改成 .env ，開啟檔案後設定 DocumentRoot(網頁專案路徑)
