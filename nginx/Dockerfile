@@ -1,4 +1,4 @@
-FROM nginx:alpine
+FROM nginx:1.31.10-alpine
 
 COPY ./nginx.conf /etc/nginx/
 COPY ./sites /etc/nginx/sites-available

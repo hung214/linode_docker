@@ -1,5 +1,5 @@
 # 使用PHP 8.1的官方镜像
-FROM php:8.1-fpm
+FROM php:8.4-fpm
 ARG TIMEZONE
 
 # 安装必要的软件包
